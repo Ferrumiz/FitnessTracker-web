@@ -68463,7 +68463,6 @@ p=A.E(A.i("How training works",B.f),c,c,c,c,c,c,c,c)
 q.push(A.dn(!1,c,c,c,!0,c,c,c,!0,c,B.a3r,c,c,c,c,c,new A.bav(d),!1,c,c,c,c,c,A.E(A.i(u.kX,B.f),c,c,c,c,c,c,c,c),c,p,c,B.c2,c))
 p=A.E(A.i("Nutrition guide",B.f),c,c,c,c,c,c,c,c)
 q.push(A.dn(!1,c,c,c,!0,c,c,c,!0,c,B.a3k,c,c,c,c,c,new A.baw(d),!1,c,c,c,c,c,A.E(A.i(u.M,B.f),c,c,c,c,c,c,c,c),c,p,c,B.c2,c))
-q.push(a2.$1(A.i("Reminders",B.f)))
 q.push(a2.$1(A.i("Appearance",B.f)))
 p=A.E(A.i("Language",B.f),c,c,c,c,c,c,c,c)
 o=a0.c
