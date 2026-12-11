@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <!-- Privacy: the page may load only its own files and ask Open Food Facts
        (food search). No third-party scripts, fonts, analytics or trackers. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-sHK3Q6OTpZCCt/ja5y/RhVHKK83orH4qvKSFjwbmrgs='; worker-src 'self' blob:; connect-src 'self' https://world.openfoodfacts.org; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-sHK3Q6OTpZCCt/ja5y/RhVHKK83orH4qvKSFjwbmrgs=' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; worker-src 'self' blob:; connect-src 'self' https://world.openfoodfacts.org https://accounts.google.com/gsi/ https://www.googleapis.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fitness Tracker: workouts, food and body data. Everything stays in this browser.">
+  <meta name="description" content="Fitness Tracker: workouts, food and body data. Your data stays in this browser unless you connect your own Google Drive.">
   <meta name="referrer" content="no-referrer">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
