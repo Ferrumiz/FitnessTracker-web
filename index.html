@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/FitnessTracker-web/">
+  <meta charset="UTF-8">
+  <!-- Privacy: the page may load only its own files and ask Open Food Facts
+       (food search). No third-party scripts, fonts, analytics or trackers. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-sHK3Q6OTpZCCt/ja5y/RhVHKK83orH4qvKSFjwbmrgs='; worker-src 'self' blob:; connect-src 'self' https://world.openfoodfacts.org; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fitness Tracker: workouts, food and body data. Everything stays in this browser.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Fitness Tracker">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>Fitness Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <script>
+    // Can a shared worker load files here? Some embedded browsers block it;
+    // the app then keeps its database in this tab instead (lib/db/connection/web.dart).
+    window.ftSharedWorkerOk = new Promise(function (resolve) {
+      try {
+        if (typeof SharedWorker === 'undefined') return resolve(false);
+        var code = "onconnect=function(e){var p=e.ports[0];p.onmessage=function(m){fetch(m.data,{method:'HEAD'}).then(function(){p.postMessage(true)},function(){p.postMessage(false)})}}";
+        var w = new SharedWorker(URL.createObjectURL(new Blob([code], {type: 'text/javascript'})));
+        w.port.onmessage = function (e) { resolve(e.data === true); };
+        w.port.start();
+        w.port.postMessage(new URL('sqlite3.wasm', document.baseURI).href);
+        setTimeout(function () { resolve(false); }, 3000);
+      } catch (e) { resolve(false); }
+    });
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
